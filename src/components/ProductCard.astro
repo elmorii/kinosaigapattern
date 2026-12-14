@@ -21,16 +21,19 @@ const {
 const mainImage = product.images[0];
 const primarySrc = mainImage?.variants?.find((v) => v.width >= 400)?.src || mainImage?.variants?.[0]?.src || '/images/placeholder.png';
 const srcset = mainImage?.variants?.map((v) => `${v.src} ${v.width}w`).join(', ');
+const sizeCount = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes.length : 10;
 ---
 
 <div class:list={['product-card', { 'bundle-card': isBundle }]}>
   <a href={`/products/${product.slug}`} class="card-link" aria-label={bundleTitle || product.title}>
     <div class="image-wrapper">
       {isBundle ? (
-        <span class="badge-bundle card-badge">{badgeText}</span>
+        <span class="badge-pill card-badge bundle-pill">{badgeText}</span>
       ) : product.type === 'free' ? (
-        <span class="badge-free card-badge">Free</span>
-      ) : null}
+        <span class="badge-pill card-badge free-pill">Free</span>
+      ) : (
+        <span class="badge-pill card-badge">{product.category}</span>
+      )}
       <img
         src={primarySrc}
         srcset={srcset}
@@ -45,16 +48,18 @@ const srcset = mainImage?.variants?.map((v) => `${v.src} ${v.width}w`).join(', '
     </div>
 
     <div class="card-body">
-      <span class="product-id">{isBundle ? 'Value Bundle • Multi-Size Pack' : product.category}</span>
-      <h3 class="product-title">{bundleTitle || product.title}</h3>
+      <h3 class="product-title">{bundleTitle || `${product.niche} Kinusaiga Pattern`}</h3>
+      <p class="product-meta">
+        {isBundle ? 'Value bundle · PDF & PNG' : `${sizeCount} sizes · PDF & PNG`}
+      </p>
 
       <div class="card-footer">
         {product.type === 'free' ? (
-          <span class="price free">FREE</span>
+          <span class="price free">Free PDF</span>
         ) : (
           <span class="price">${product.price !== null ? product.price.toFixed(2) : '—'}</span>
         )}
-        <span class:list={['view-btn', { 'bundle-view-btn': isBundle }]}>
+        <span class="view-btn">
           {isBundle ? (viewText === 'View Pattern →' ? 'View Bundle →' : viewText) : viewText}
         </span>
       </div>
@@ -64,18 +69,18 @@ const srcset = mainImage?.variants?.map((v) => `${v.src} ${v.width}w`).join(', '
 
 <style>
   .product-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
+    background: var(--color-paper-light);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
     overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     display: flex;
     flex-direction: column;
   }
   .product-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: var(--card-shadow-hover);
-    border-color: var(--border-strong);
+    border-color: #d0c3ad;
   }
   .card-link {
     display: flex;
@@ -85,7 +90,7 @@ const srcset = mainImage?.variants?.map((v) => `${v.src} ${v.width}w`).join(', '
   }
   .image-wrapper {
     position: relative;
-    background-color: var(--bg-tertiary);
+    background-color: var(--color-paper-dark);
     aspect-ratio: 1 / 1;
     overflow: hidden;
     display: flex;
@@ -94,42 +99,60 @@ const srcset = mainImage?.variants?.map((v) => `${v.src} ${v.width}w`).join(', '
   }
   .card-badge {
     position: absolute;
-    top: 0.6rem;
-    left: 0.6rem;
+    top: 0.7rem;
+    left: 0.7rem;
     z-index: 2;
+    background: rgba(251, 248, 242, 0.92);
+    backdrop-filter: blur(4px);
+    color: var(--color-ink);
+    border: 1px solid rgba(226, 216, 198, 0.9);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+  .card-badge.free-pill {
+    background: rgba(39, 55, 94, 0.92);
+    color: #fbf8f2;
+    border-color: transparent;
+  }
+  .card-badge.bundle-pill {
+    background: rgba(122, 31, 31, 0.92);
+    color: #fbf8f2;
+    border-color: transparent;
+    letter-spacing: 0.05em;
   }
   .card-img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    transition: transform 0.3s ease;
+    object-fit: cover;
+    transition: transform 0.35s ease;
   }
   .product-card:hover .card-img {
     transform: scale(1.03);
   }
   .card-body {
-    padding: 1rem;
+    padding: 1rem 1.1rem 1.1rem;
     display: flex;
     flex-direction: column;
     flex: 1;
   }
-  .product-id {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-light);
-    text-transform: uppercase;
-    margin-bottom: 0.3rem;
-  }
   .product-title {
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--text-main);
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-ink);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+  .product-meta {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-bottom: 0.75rem;
     flex: 1;
   }
   .card-footer {
@@ -137,77 +160,40 @@ const srcset = mainImage?.variants?.map((v) => `${v.src} ${v.width}w`).join(', '
     align-items: baseline;
     justify-content: space-between;
     margin-top: auto;
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--color-line);
   }
   .price {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink);
   }
   .price.free {
-    color: var(--free-badge-text);
+    color: var(--color-indigo);
   }
   .view-btn {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--cta-green);
+    color: var(--color-kaki);
+  }
+  .product-card:hover .view-btn {
+    color: var(--color-kaki-dark);
   }
 
-  .badge-bundle {
-    background: linear-gradient(135deg, #1d4ed8, #2563eb);
-    color: #ffffff;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 0.24rem 0.65rem;
-    border-radius: var(--radius-pill);
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
-  }
   .bundle-card {
-    border-color: #bfdbfe;
-  }
-  .bundle-card:hover {
-    border-color: #2563eb;
-    box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.16), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
-  }
-  .bundle-view-btn {
-    color: #1d4ed8;
-  }
-  .bundle-card:hover .bundle-view-btn {
-    color: #1e40af;
+    border-color: #dec8b8;
   }
 
   @media (max-width: 640px) {
     .card-body {
-      padding: 0.65rem;
+      padding: 0.75rem;
     }
     .product-title {
-      font-size: 0.85rem;
-      margin-bottom: 0.4rem;
+      font-size: 1.08rem;
     }
-    .price {
-      font-size: 1rem;
-      white-space: nowrap;
-    }
+    .price,
     .view-btn {
-      font-size: 0.75rem;
-      white-space: nowrap;
-    }
-  }
-
-  @media (max-width: 360px) {
-    .card-body {
-      padding: 0.5rem;
-    }
-    .product-title {
       font-size: 0.8rem;
-    }
-    .price {
-      font-size: 0.95rem;
-    }
-    .view-btn {
-      font-size: 0.7rem;
     }
   }
 </style>

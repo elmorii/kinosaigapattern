@@ -512,9 +512,9 @@ const isDraft = product.status === 'draft';
 
 <style>
   .purchase-box {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
+    background: var(--color-paper-light);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
     padding: 1.5rem;
     margin: 1.5rem 0;
   }
@@ -605,31 +605,29 @@ const isDraft = product.status === 'draft';
     transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
   .buy-now-btn {
-    background-color: var(--brand-blue);
-    color: #ffffff;
-    border-color: var(--brand-blue);
+    background-color: var(--color-kaki);
+    color: #fbf8f2;
+    border-color: var(--color-kaki);
   }
   .buy-now-btn:hover {
-    background-color: var(--brand-blue-hover);
-    border-color: var(--brand-blue-hover);
+    background-color: var(--color-kaki-dark);
+    border-color: var(--color-kaki-dark);
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.4);
   }
   .buy-now-btn:active {
     transform: translateY(0);
   }
   .add-to-cart-btn {
-    background-color: var(--brand-blue-soft);
-    color: var(--brand-blue-hover);
-    border-color: var(--brand-blue);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
     gap: 8px;
   }
   .add-to-cart-btn:hover {
-    background-color: #dbeafe;
-    border-color: var(--brand-blue-hover);
-    color: var(--brand-blue-active);
+    background-color: var(--color-indigo);
+    border-color: var(--color-indigo);
+    color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.2);
   }
   .add-to-cart-btn:active {
     transform: translateY(0);
@@ -640,15 +638,14 @@ const isDraft = product.status === 'draft';
     color: currentColor;
   }
   .download-btn {
-    background-color: var(--brand-blue);
-    color: #ffffff;
-    border-color: var(--brand-blue);
+    background-color: var(--color-kaki);
+    color: #fbf8f2;
+    border-color: var(--color-kaki);
   }
   .download-btn:hover {
-    background-color: var(--brand-blue-hover);
-    border-color: var(--brand-blue-hover);
+    background-color: var(--color-kaki-dark);
+    border-color: var(--color-kaki-dark);
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
   }
   .trust-points {
     border-top: 1px solid var(--border-subtle);
@@ -743,13 +740,13 @@ const isDraft = product.status === 'draft';
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: #eff6ff;
-    color: var(--brand-blue);
+    background: var(--color-kaki-light);
+    color: var(--color-kaki);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 0.85rem;
-    border: 1px solid #bfdbfe;
+    border: 1px solid var(--color-line);
   }
   .free-modal-title {
     font-size: 1.45rem;
@@ -792,12 +789,12 @@ const isDraft = product.status === 'draft';
     width: 100%;
     min-height: 50px;
     padding: 0.85rem 1.75rem;
-    background-color: var(--brand-blue);
-    color: #ffffff;
-    font-weight: 700;
+    background-color: var(--color-kaki);
+    color: #fbf8f2;
+    font-weight: 600;
     font-size: 1rem;
     border-radius: var(--radius-pill);
-    border: 2px solid var(--brand-blue);
+    border: 1.5px solid var(--color-kaki);
     display: inline-flex;
     align-items: center;
     justify-content: center;

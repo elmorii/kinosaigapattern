@@ -412,9 +412,9 @@
 
   /* Notice Banner */
   .cart-notice-banner {
-    background: #eff6ff;
-    border-bottom: 1px solid #bfdbfe;
-    color: #1e40af;
+    background: var(--color-kaki-light, #f6e3d8);
+    border-bottom: 1px solid var(--color-line, #e2d8c6);
+    color: var(--color-kaki-dark, #9c4123);
     padding: 0.85rem 1.5rem;
     font-size: 0.88rem;
     font-weight: 600;
@@ -634,25 +634,24 @@
     width: 100%;
     min-height: 50px;
     padding: 0.85rem 1.75rem;
-    background-color: var(--brand-blue, #2563eb);
-    color: #ffffff;
-    font-weight: 700;
+    background-color: var(--color-kaki, #c0552f);
+    color: #fbf8f2;
+    font-weight: 600;
     font-size: 1rem;
     border-radius: var(--radius-pill, 9999px);
-    border: 2px solid var(--brand-blue, #2563eb);
+    border: 1.5px solid var(--color-kaki, #c0552f);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     cursor: pointer;
     box-sizing: border-box;
-    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.15s ease;
   }
   .cart-checkout-btn:hover:not(:disabled) {
-    background-color: var(--brand-blue-hover, #1d4ed8);
-    border-color: var(--brand-blue-hover, #1d4ed8);
+    background-color: var(--color-kaki-dark, #9c4123);
+    border-color: var(--color-kaki-dark, #9c4123);
     transform: translateY(-1px);
-    box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.35);
   }
   .cart-checkout-btn:disabled {
     opacity: 0.8;

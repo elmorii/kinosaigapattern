@@ -3,8 +3,8 @@
   "short_name": "Kinusaiga",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f2e8",
-  "theme_color": "#c0552f",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
   "icons": [
     {
       "src": "/favicon-48x48.png",
